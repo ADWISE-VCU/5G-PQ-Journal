@@ -1,0 +1,20 @@
+PASS K01  sealed key recovered on its own TPM in the sealed PCR state    exp=accept          got=accept          
+PASS K02  key file copied to device B (other TPM) and used there         exp=reject          got=reject          tpm_keystore.TPMError: Esys_Load failed: 0x1df tpm:parameter(1):integrity check 
+PASS K03  encrypted PQ key modified on disk                              exp=reject          got=reject          InvalidTag: 
+PASS K04  sealed KEK object modified on disk                             exp=reject          got=reject          TPMError: Esys_Load failed: 0x1df tpm:parameter(1):integrity check failed
+PASS K05  public key in the key file swapped (AAD mismatch)              exp=reject          got=reject          InvalidTag: 
+PASS K06  PCR 16 changed after sealing (different platform state)        exp=reject          got=reject          TPMError: Esys_Unseal failed: 0x99d tpm:session(1):a policy check failed
+PASS K07  PCR 16 restored -> key usable again                            exp=accept          got=accept          
+PASS K08  genuine attestation for this session and PQ key                exp=accept          got=accept          
+PASS K09  attestation replayed into a later session                      exp=reject          got=reject          AttestationError: attestation not bound to this session / PQ key (replay or subs
+PASS K10  attestation presented with another PQ public key               exp=reject          got=reject          AttestationError: attestation not bound to this session / PQ key (replay or subs
+PASS K11  attestation bytes modified                                     exp=reject          got=reject          AttestationError: AK signature invalid (other device, or attestation modified)
+PASS K12  attestation checked against the enrolled policy of another PCR exp=reject          got=reject          AttestationError: sealed object policy differs from the enrolled PCR policy
+PASS K13  device B's attestation offered for device A's PQ credential    exp=reject          got=reject          AttestationError: AK signature invalid (other device, or attestation modified)
+PASS K14  attestation of an exportable (non-fixedTPM) object             exp=reject          got=reject          AttestationError: certified object is not a non-exportable sealed object
+PASS K15  TLS: TPM-protected client key + attestation -> server requirin exp=accept          got=accept          
+PASS K16  TLS: client without attestation -> server requiring it         exp=reject          got=reject          HybridError: client sent no TPM attestation (required on this link)
+PASS K17  TLS: attestation recorded in an earlier session replayed       exp=reject          got=reject          HybridError: attestation rejected: attestation not bound to this session / PQ ke
+PASS K18  TLS: attested client whose AK was never enrolled               exp=reject          got=reject          HybridError: no enrolled attestation key for this client's PQ key
+
+18/18 tests passed; TPM A = {"tcti": "device:/dev/tpmrm0", "manufacturer": "INTC", "vendor": "MTP", "firmware": "02bc0013.0005079c", "spec_level": 0, "spec_revision": 1.59}; TPM B = mssim:host=127.0.0.1,port=2331; results in tpm_tests_hw.csv

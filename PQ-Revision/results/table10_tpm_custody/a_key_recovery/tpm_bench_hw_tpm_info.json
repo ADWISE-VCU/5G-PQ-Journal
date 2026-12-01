@@ -1,0 +1,9 @@
+{
+ "tcti": "device:/dev/tpmrm0",
+ "manufacturer": "INTC",
+ "vendor": "MTP",
+ "firmware": "02bc0013.0005079c",
+ "spec_level": 0,
+ "spec_revision": 1.59,
+ "esys_init_ms": 21.404258999609738
+}

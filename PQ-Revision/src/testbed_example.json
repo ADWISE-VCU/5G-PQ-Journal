@@ -1,0 +1,19 @@
+{
+  "nodes": {
+    "nrf": {"ip": "NRF_LAN_IP", "iface": "NRF_INTERFACE"},
+    "cp":  {"ip": "CP_LAN_IP",  "iface": "CP_INTERFACE"},
+    "gnb": {"ip": "GNB_LAN_IP", "iface": "GNB_INTERFACE"},
+    "ue":  {"ip": "UE_LAN_IP",  "iface": "UE_INTERFACE"}
+  },
+  "python": "~/pqtest/pq_env34/bin/python",
+  "tunnel_src": "~/pqtest/pq_revision/vpn_over_tls-master/src",
+  "open5gs": "~/5G_PQ/open5gs/open5gs/install",
+  "ueransim": "~/5G_PQ/UERANSIM",
+  "providers": ["default", "oqsprovider"],
+  "tunnel_port": 443,
+  "db_uri": "mongodb://localhost/open5gs",
+  "plmn": ["001", "01"],
+  "subscriber": {"supi": "imsi-001010000000001", "key": "465B5CE8B199B49FAA5F0A2EE238A6BC",
+                 "opc": "E8ED289DEBA952E4283B54E88E6183CA"},
+  "work": "/tmp/fiveg"
+}

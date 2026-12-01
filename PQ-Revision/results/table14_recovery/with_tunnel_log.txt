@@ -1,0 +1,28 @@
+===== falcon512__hybrid_kex: bringing up NRF side, tunnel, 7 NFs
+steady state: NRF lists 9 NF instances
+  outage-short    1  dropped=0 detect=- tunnel_up=- sbi=0.04 all=0.04 crash=0 
+  outage-short    2  dropped=0 detect=- tunnel_up=- sbi=0.42 all=0.42 crash=0 
+  outage-short    3  dropped=0 detect=- tunnel_up=- sbi=3.30 all=3.30 crash=0 
+  outage-short    4  dropped=0 detect=- tunnel_up=- sbi=0.04 all=0.04 crash=0 
+  outage-short    5  dropped=0 detect=- tunnel_up=- sbi=0.82 all=2.91 crash=0 
+  outage-long     1  dropped=1 detect=10.65 tunnel_up=1.06 sbi=1.12 all=13.93 crash=1 NRF crashed 33.0 s after the event (status -11), restarted by watchdog; 
+  outage-long     2  dropped=1 detect=10.78 tunnel_up=0.16 sbi=0.26 all=14.06 crash=1 NRF crashed 33.1 s after the event (status -11), restarted by watchdog; 
+  outage-long     3  dropped=1 detect=10.73 tunnel_up=0.09 sbi=0.15 all=0.69 crash=0 
+  outage-long     4  dropped=1 detect=10.70 tunnel_up=0.04 sbi=0.05 all=4.41 crash=1 NRF crashed 30.4 s after the event (status -11), restarted by watchdog; 
+  outage-long     5  dropped=1 detect=10.59 tunnel_up=0.98 sbi=1.00 all=2.97 crash=0 
+  client-crash    1  dropped=1 detect=0.02 tunnel_up=0.63 sbi=0.65 all=0.65 crash=0 
+  client-crash    2  dropped=1 detect=0.02 tunnel_up=0.60 sbi=0.65 all=0.65 crash=0 
+  client-crash    3  dropped=1 detect=0.02 tunnel_up=0.61 sbi=0.65 all=0.65 crash=0 
+  client-crash    4  dropped=1 detect=0.04 tunnel_up=0.64 sbi=0.65 all=0.65 crash=0 
+  client-crash    5  dropped=1 detect=0.02 tunnel_up=0.62 sbi=0.65 all=0.65 crash=0 
+  nrf-restart     1  dropped=0 detect=- tunnel_up=- sbi=0.02 all=8.78 crash=0 
+  nrf-restart     2  dropped=0 detect=- tunnel_up=- sbi=0.03 all=12.01 crash=0 
+  nrf-restart     3  dropped=0 detect=- tunnel_up=- sbi=0.02 all=11.93 crash=0 
+  nrf-restart     4  dropped=0 detect=- tunnel_up=- sbi=0.03 all=12.06 crash=0 
+  nrf-restart     5  dropped=0 detect=- tunnel_up=- sbi=0.02 all=11.97 crash=0 
+  server-restart  1  dropped=1 detect=0.11 tunnel_up=0.70 sbi=0.79 all=12.07 crash=0 
+  server-restart  2  dropped=1 detect=0.12 tunnel_up=0.68 sbi=0.68 all=11.97 crash=0 
+  server-restart  3  dropped=1 detect=0.15 tunnel_up=0.73 sbi=0.75 all=11.98 crash=0 
+  server-restart  4  dropped=1 detect=0.14 tunnel_up=0.71 sbi=0.78 all=12.06 crash=0 
+  server-restart  5  dropped=1 detect=0.13 tunnel_up=0.69 sbi=0.76 all=11.92 crash=0 
+wrote rs4_restart.csv

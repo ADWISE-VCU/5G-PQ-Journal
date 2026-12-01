@@ -1,0 +1,16 @@
+time,label,scenario,rep,outage_s,tunnel_dropped,detect_s,tunnel_up_s,sbi_restored_s,all_registered_s,nrf_crashed,note
+1795893839.889,notls,outage-short,1,5,0,,,0.06,0.06,0,
+1795893844.959,notls,outage-short,2,5,0,,,0.04,0.79,0,
+1795893850.757,notls,outage-short,3,5,0,,,0.04,0.04,0,
+1795893855.806,notls,outage-short,4,5,0,,,0.03,0.03,0,
+1795893860.842,notls,outage-short,5,5,0,,,0.04,20.01,1,"NRF crashed 14.0 s after the event (status -11), restarted by watchdog; "
+1795893885.860,notls,outage-long,1,30,0,,,0.04,13.99,1,"NRF crashed 33.0 s after the event (status -11), restarted by watchdog; "
+1795893929.857,notls,outage-long,2,30,0,,,0.03,14.02,1,"NRF crashed 33.1 s after the event (status -11), restarted by watchdog; "
+1795893973.888,notls,outage-long,3,30,0,,,0.06,13.98,1,"NRF crashed 32.9 s after the event (status -11), restarted by watchdog; "
+1795894017.873,notls,outage-long,4,30,0,,,0.05,14.01,1,"NRF crashed 33.0 s after the event (status -11), restarted by watchdog; "
+1795894061.895,notls,outage-long,5,30,0,,,0.05,13.99,1,"NRF crashed 33.1 s after the event (status -11), restarted by watchdog; "
+1795894105.899,notls,nrf-restart,1,0,0,,,0.02,12.05,0,
+1795894117.959,notls,nrf-restart,2,0,0,,,0.05,11.99,0,
+1795894129.962,notls,nrf-restart,3,0,0,,,0.02,11.96,0,
+1795894141.929,notls,nrf-restart,4,0,0,,,0.02,11.95,0,
+1795894153.889,notls,nrf-restart,5,0,0,,,0.02,12.02,0,

@@ -1,0 +1,30 @@
+python TLS library: OpenSSL 3.4.8 29 Sep 2026
+providers: default oqsprovider
+protected certs/hybrid/ecdsa-p256+mldsa65/client_tpm.pqkey (alg=mldsa65, pcrs='sha256:7', ak=yes); sealed object name 000b4cfb560bf984...
+enrolled PQ key 865f6a411c9ba5fe... (AK + policy 94d853ce3fd7b4bb) into certs/hybrid/ecdsa-p256+mldsa65/ak_registry.json
+
+===== ecdsa-p256+mldsa65__hybrid_kex__both__tpm =====
+success 10/10  outcomes=['hybrid']  group=['X25519MLKEM768']
+bytes_out=[11260, 11261, 11262] bytes_in=[11002, 11003, 11004] proof_out=[3704] proof_in=[3331]
+tunnel set-ups done: 10/10
+protected certs/hybrid/rsa2048+falcon512/client_tpm.pqkey (alg=falcon512, pcrs='sha256:7', ak=yes); sealed object name 000b7c8bfd66c335...
+enrolled PQ key 141ab25b5d0f9385... (AK + policy 94d853ce3fd7b4bb) into certs/hybrid/rsa2048+falcon512/ak_registry.json
+
+===== rsa2048+falcon512__hybrid_kex__both__tpm =====
+success 10/10  outcomes=['hybrid']  group=['X25519MLKEM768']
+bytes_out=[5469, 5471, 5472] bytes_in=[5212, 5214, 5216] proof_out=[1048, 1050, 1051] proof_in=[675, 677, 679]
+tunnel set-ups done: 10/10
+protected certs/hybrid/rsa2048+slh-dsa-sha2-128f/client_tpm.pqkey (alg=slh-dsa-sha2-128f, pcrs='sha256:7', ak=yes); sealed object name 000b7fe1cf7a1663...
+enrolled PQ key ff067ca68c71776d... (AK + policy 94d853ce3fd7b4bb) into certs/hybrid/rsa2048+slh-dsa-sha2-128f/ak_registry.json
+
+===== rsa2048+slh-dsa-sha2-128f__hybrid_kex__both__tpm =====
+success 10/10  outcomes=['hybrid']  group=['X25519MLKEM768']
+bytes_out=[37533] bytes_in=[37275] proof_out=[17493] proof_in=[17120]
+tunnel set-ups done: 10/10
+
+algorithm                    key exchange     bytes>  bytes< | handshake ms mean (sd) n   | tunnel total ms mean (sd) n
+ecdsa-p256+mldsa65 both+tpm  X25519MLKEM768    11261   11004 |  152.833 ( 6.115) 10       |  156.028 ( 4.086) 10
+rsa2048+falcon512 both+tpm   X25519MLKEM768     5473    5219 |  149.056 ( 0.696) 10       |  155.517 ( 1.602) 10
+rsa2048+slh-dsa-sha2-128f both+tpm X25519MLKEM768    37533   37275 |  190.539 ( 6.160) 10       |  195.013 ( 5.052) 10
+
+wrote lap_hw_summary.csv (plus lap_hw_hs.csv and lap_hw_tunnel.csv with every run)

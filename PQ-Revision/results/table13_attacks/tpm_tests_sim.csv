@@ -1,0 +1,19 @@
+id,case,expected,observed,result,reason,property
+K01,sealed key recovered on its own TPM in the sealed PCR state,accept,accept,PASS,,custody works
+K02,key file copied to device B (other TPM) and used there,reject,reject,PASS,tpm_keystore.TPMError: Esys_Load failed: 0x1df tpm:parameter(1):integrity check failed,blob bound to the TPM that sealed it
+K03,encrypted PQ key modified on disk,reject,reject,PASS,InvalidTag: ,AES-GCM integrity
+K04,sealed KEK object modified on disk,reject,reject,PASS,TPMError: Esys_Load failed: 0x1df tpm:parameter(1):integrity check failed,TPM integrity check on load
+K05,public key in the key file swapped (AAD mismatch),reject,reject,PASS,InvalidTag: ,key file binds algorithm + public key
+K06,PCR 16 changed after sealing (different platform state),reject,reject,PASS,TPMError: Esys_Unseal failed: 0x99d tpm:session(1):a policy check failed,PCR policy enforced by the TPM
+K07,PCR 16 restored -> key usable again,accept,accept,PASS,,"policy is state-based, not one-shot"
+K08,genuine attestation for this session and PQ key,accept,accept,PASS,,AK-signed TPM2_Certify
+K09,attestation replayed into a later session,reject,reject,PASS,AttestationError: attestation not bound to this session / PQ key (replay or substitution),freshness: bound to TLS session
+K10,attestation presented with another PQ public key,reject,reject,PASS,AttestationError: attestation not bound to this session / PQ key (replay or substitution),binding to the PQ key
+K11,attestation bytes modified,reject,reject,PASS,"AttestationError: AK signature invalid (other device, or attestation modified)",AK signature
+K12,attestation checked against the enrolled policy of another PCR state,reject,reject,PASS,AttestationError: sealed object policy differs from the enrolled PCR policy,sealed-object policy must match enrolment
+K13,device B's attestation offered for device A's PQ credential,reject,reject,PASS,"AttestationError: AK signature invalid (other device, or attestation modified)",AK bound to the device
+K14,attestation of an exportable (non-fixedTPM) object,reject,reject,PASS,AttestationError: certified object is not a non-exportable sealed object,only non-exportable storage
+K15,TLS: TPM-protected client key + attestation -> server requiring it,accept,accept,PASS,,end-to-end custody + attestation
+K16,TLS: client without attestation -> server requiring it,reject,reject,PASS,HybridError: client sent no TPM attestation (required on this link),attestation policy enforced
+K17,TLS: attestation recorded in an earlier session replayed,reject,reject,PASS,HybridError: attestation rejected: attestation not bound to this session / PQ key (replay or substitution),attestation freshness
+K18,TLS: attested client whose AK was never enrolled,reject,reject,PASS,HybridError: no enrolled attestation key for this client's PQ key,enrolment required

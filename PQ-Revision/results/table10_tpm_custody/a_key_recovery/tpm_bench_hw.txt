@@ -1,0 +1,12 @@
+TPM: {"tcti": "device:/dev/tpmrm0", "manufacturer": "INTC", "vendor": "MTP", "firmware": "02bc0013.0005079c", "spec_level": 0, "spec_revision": 1.59}  ESAPI+TCTI init 21.40 ms
+mldsa44            tpm                total   67.31 ms (unseal 21.34, load 8.99, session 18.41, decrypt 0.108, sign 0.16) attest 61.26 ms | plain-file 0.09 ms
+mldsa44            tpm+pcr(sha256:7)  total   82.44 ms (unseal 21.09, load 8.89, session 33.86, decrypt 0.123, sign 0.14) attest 62.27 ms | plain-file 0.09 ms
+mldsa65            tpm                total   67.69 ms (unseal 21.38, load 8.72, session 18.53, decrypt 0.165, sign 0.22) attest 62.89 ms | plain-file 0.17 ms
+mldsa65            tpm+pcr(sha256:7)  total   83.91 ms (unseal 21.33, load 8.96, session 34.45, decrypt 0.156, sign 0.23) attest 62.33 ms | plain-file 0.17 ms
+falcon512          tpm                total   68.16 ms (unseal 21.23, load 8.69, session 18.49, decrypt 0.144, sign 0.37) attest 62.17 ms | plain-file 0.35 ms
+falcon512          tpm+pcr(sha256:7)  total   83.58 ms (unseal 21.89, load 9.09, session 33.77, decrypt 0.151, sign 0.39) attest 63.53 ms | plain-file 0.35 ms
+slh-dsa-sha2-128f  tpm                total   90.71 ms (unseal 21.42, load 8.50, session 18.46, decrypt 0.097, sign 23.82) attest 61.41 ms | plain-file 12.33 ms
+slh-dsa-sha2-128f  tpm+pcr(sha256:7)  total  105.05 ms (unseal 20.73, load 8.68, session 33.62, decrypt 0.081, sign 23.92) attest 61.34 ms | plain-file 12.33 ms
+slh-dsa-sha2-128s  tpm                total  333.68 ms (unseal 21.37, load 8.94, session 18.53, decrypt 0.085, sign 266.61) attest 60.36 ms | plain-file 255.13 ms
+slh-dsa-sha2-128s  tpm+pcr(sha256:7)  total  348.60 ms (unseal 20.85, load 9.07, session 33.65, decrypt 0.086, sign 266.86) attest 60.40 ms | plain-file 255.13 ms
+wrote tpm_bench_hw.csv, tpm_bench_hw_summary.csv and tpm_bench_hw_tpm_info.json

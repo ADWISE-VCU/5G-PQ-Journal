@@ -1,0 +1,18 @@
+===== notls: bringing up NRF side, tunnel, 7 NFs
+steady state: NRF lists 9 NF instances
+  outage-short    1  dropped=0 detect=- tunnel_up=- sbi=0.06 all=0.06 crash=0 
+  outage-short    2  dropped=0 detect=- tunnel_up=- sbi=0.04 all=0.79 crash=0 
+  outage-short    3  dropped=0 detect=- tunnel_up=- sbi=0.04 all=0.04 crash=0 
+  outage-short    4  dropped=0 detect=- tunnel_up=- sbi=0.03 all=0.03 crash=0 
+  outage-short    5  dropped=0 detect=- tunnel_up=- sbi=0.04 all=20.01 crash=1 NRF crashed 14.0 s after the event (status -11), restarted by watchdog; 
+  outage-long     1  dropped=0 detect=- tunnel_up=- sbi=0.04 all=13.99 crash=1 NRF crashed 33.0 s after the event (status -11), restarted by watchdog; 
+  outage-long     2  dropped=0 detect=- tunnel_up=- sbi=0.03 all=14.02 crash=1 NRF crashed 33.1 s after the event (status -11), restarted by watchdog; 
+  outage-long     3  dropped=0 detect=- tunnel_up=- sbi=0.06 all=13.98 crash=1 NRF crashed 32.9 s after the event (status -11), restarted by watchdog; 
+  outage-long     4  dropped=0 detect=- tunnel_up=- sbi=0.05 all=14.01 crash=1 NRF crashed 33.0 s after the event (status -11), restarted by watchdog; 
+  outage-long     5  dropped=0 detect=- tunnel_up=- sbi=0.05 all=13.99 crash=1 NRF crashed 33.1 s after the event (status -11), restarted by watchdog; 
+  nrf-restart     1  dropped=0 detect=- tunnel_up=- sbi=0.02 all=12.05 crash=0 
+  nrf-restart     2  dropped=0 detect=- tunnel_up=- sbi=0.05 all=11.99 crash=0 
+  nrf-restart     3  dropped=0 detect=- tunnel_up=- sbi=0.02 all=11.96 crash=0 
+  nrf-restart     4  dropped=0 detect=- tunnel_up=- sbi=0.02 all=11.95 crash=0 
+  nrf-restart     5  dropped=0 detect=- tunnel_up=- sbi=0.02 all=12.02 crash=0 
+wrote rs3_restart.csv

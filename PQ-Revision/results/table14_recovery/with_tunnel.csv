@@ -1,0 +1,26 @@
+time,label,scenario,rep,outage_s,tunnel_dropped,detect_s,tunnel_up_s,sbi_restored_s,all_registered_s,nrf_crashed,note
+1795894606.365,falcon512__hybrid_kex,outage-short,1,5,0,,,0.04,0.04,0,
+1795894611.410,falcon512__hybrid_kex,outage-short,2,5,0,,,0.42,0.42,0,
+1795894616.846,falcon512__hybrid_kex,outage-short,3,5,0,,,3.30,3.30,0,
+1795894625.157,falcon512__hybrid_kex,outage-short,4,5,0,,,0.04,0.04,0,
+1795894630.209,falcon512__hybrid_kex,outage-short,5,5,0,,,0.82,2.91,0,
+1795894638.127,falcon512__hybrid_kex,outage-long,1,30,1,10.65,1.06,1.12,13.93,1,"NRF crashed 33.0 s after the event (status -11), restarted by watchdog; "
+1795894682.071,falcon512__hybrid_kex,outage-long,2,30,1,10.78,0.16,0.26,14.06,1,"NRF crashed 33.1 s after the event (status -11), restarted by watchdog; "
+1795894726.139,falcon512__hybrid_kex,outage-long,3,30,1,10.73,0.09,0.15,0.69,0,
+1795894756.842,falcon512__hybrid_kex,outage-long,4,30,1,10.70,0.04,0.05,4.41,1,"NRF crashed 30.4 s after the event (status -11), restarted by watchdog; "
+1795894791.264,falcon512__hybrid_kex,outage-long,5,30,1,10.59,0.98,1.00,2.97,0,
+1795894824.245,falcon512__hybrid_kex,client-crash,1,0,1,0.02,0.63,0.65,0.65,0,
+1795894824.910,falcon512__hybrid_kex,client-crash,2,0,1,0.02,0.60,0.65,0.65,0,
+1795894825.572,falcon512__hybrid_kex,client-crash,3,0,1,0.02,0.61,0.65,0.65,0,
+1795894826.229,falcon512__hybrid_kex,client-crash,4,0,1,0.04,0.64,0.65,0.65,0,
+1795894826.887,falcon512__hybrid_kex,client-crash,5,0,1,0.02,0.62,0.65,0.65,0,
+1795894827.543,falcon512__hybrid_kex,nrf-restart,1,0,0,,,0.02,8.78,0,
+1795894836.330,falcon512__hybrid_kex,nrf-restart,2,0,0,,,0.03,12.01,0,
+1795894848.347,falcon512__hybrid_kex,nrf-restart,3,0,0,,,0.02,11.93,0,
+1795894860.289,falcon512__hybrid_kex,nrf-restart,4,0,0,,,0.03,12.06,0,
+1795894872.356,falcon512__hybrid_kex,nrf-restart,5,0,0,,,0.02,11.97,0,
+1795894884.339,falcon512__hybrid_kex,server-restart,1,0,1,0.11,0.70,0.79,12.07,0,
+1795894896.420,falcon512__hybrid_kex,server-restart,2,0,1,0.12,0.68,0.68,11.97,0,
+1795894908.402,falcon512__hybrid_kex,server-restart,3,0,1,0.15,0.73,0.75,11.98,0,
+1795894920.386,falcon512__hybrid_kex,server-restart,4,0,1,0.14,0.71,0.78,12.06,0,
+1795894932.455,falcon512__hybrid_kex,server-restart,5,0,1,0.13,0.69,0.76,11.92,0,

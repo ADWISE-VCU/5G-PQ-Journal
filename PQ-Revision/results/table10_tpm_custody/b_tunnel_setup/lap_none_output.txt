@@ -1,0 +1,24 @@
+python TLS library: OpenSSL 3.4.8 29 Sep 2026
+providers: default oqsprovider
+
+===== ecdsa-p256+mldsa65__hybrid_kex__both =====
+success 10/10  outcomes=['hybrid']  group=['X25519MLKEM768']
+bytes_out=[10888, 10889] bytes_in=[11002, 11003, 11004] proof_out=[3331] proof_in=[3331]
+tunnel set-ups done: 10/10
+
+===== rsa2048+falcon512__hybrid_kex__both =====
+success 10/10  outcomes=['hybrid']  group=['X25519MLKEM768']
+bytes_out=[5097, 5098, 5099] bytes_in=[5214, 5215, 5216] proof_out=[676, 677, 678] proof_in=[677, 678, 679]
+tunnel set-ups done: 10/10
+
+===== rsa2048+slh-dsa-sha2-128f__hybrid_kex__both =====
+success 10/10  outcomes=['hybrid']  group=['X25519MLKEM768']
+bytes_out=[37160] bytes_in=[37275] proof_out=[17120] proof_in=[17120]
+tunnel set-ups done: 10/10
+
+algorithm                    key exchange     bytes>  bytes< | handshake ms mean (sd) n   | tunnel total ms mean (sd) n
+ecdsa-p256+mldsa65 both      X25519MLKEM768    10888   11002 |    3.554 ( 0.847) 10       |    4.216 ( 0.724) 10
+rsa2048+falcon512 both       X25519MLKEM768     5099    5216 |    5.024 ( 0.467) 10       |    5.095 ( 0.827) 10
+rsa2048+slh-dsa-sha2-128f both X25519MLKEM768    37160   37275 |   44.889 ( 8.211) 10       |   38.125 ( 6.924) 10
+
+wrote lap_none_summary.csv (plus lap_none_hs.csv and lap_none_tunnel.csv with every run)

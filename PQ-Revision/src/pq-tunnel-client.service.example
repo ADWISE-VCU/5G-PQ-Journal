@@ -1,0 +1,21 @@
+# Example systemd unit for a production tunnel client (tunnel A, CP side).
+# The client exits with status 3 when the tunnel is lost (dead peer after ~10 s, server restart, record
+# rejected); systemd then starts it again, which is what fiveg_bench.py restart-test emulates.
+# Copy to /etc/systemd/system/pq-tunnel-client.service, fix the four paths, then:
+#   sudo systemctl daemon-reload && sudo systemctl enable --now pq-tunnel-client
+[Unit]
+Description=PQ TLS tunnel client (tunnel A, CP -> NRF)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/PATH/TO/vpn_over_tls-master/src
+Environment=PQ_CONFIG=/PATH/TO/tunnel_A_client_config.py
+Environment=OPENSSL_CONF=/PATH/TO/hybrid_kex.cnf
+Environment=PQ_DEAD_PEER_S=10
+ExecStart=/PATH/TO/pq_env34/bin/python -u client/client_pq.py
+Restart=always
+RestartSec=0.5
+
+[Install]
+WantedBy=multi-user.target

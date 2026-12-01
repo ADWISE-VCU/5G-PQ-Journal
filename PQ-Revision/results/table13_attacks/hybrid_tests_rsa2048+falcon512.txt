@@ -1,0 +1,32 @@
+PASS T01   genuine hybrid client (both) -> strict hybrid server       exp=accept-hybrid          got=accept-hybrid          
+PASS T02   genuine hybrid client (pq-only) -> strict hybrid server    exp=accept-hybrid          got=accept-hybrid          
+PASS T03   legacy-behaviour client (no PQ proof) -> STRICT server     exp=reject                 got=reject                 ConnectionResetError: [Errno 104] Connection reset by peer
+PASS T04   UNMODIFIED ['OpenSSL', '1.1.1f'] s_client, hybrid creds -> exp=accept-classical-only  got=accept-classical-only  
+PASS T05   UNMODIFIED s_client -> STRICT server                       exp=reject                 got=reject                 Verify return code: 0 (ok)
+PASS T06   UNMODIFIED s_client <-> UNMODIFIED s_server, both with hyb exp=accept-classical-only  got=accept-classical-only  
+PASS T06b  UNMODIFIED openssl verify of hybrid chain (server+client)  exp=accept-classical-only  got=accept-classical-only  ~/Desktop/hybrid-test/pq_revision/vpn_over_tls-master/src/c
+PASS T07   hybrid client (both, permissive) -> legacy server (no PQ p exp=accept-classical-only  got=accept-classical-only  
+PASS T08   hybrid client (both, STRICT) -> legacy server (no PQ proof exp=reject                 got=reject                 HybridError: server did not negotiate pqha/1 (legacy server) - strict 
+PASS T09a  server cert F1_classical_sig_corrupt -> UNMODIFIED legacy  exp=reject                 got=reject                 verify error:num=7:certificate signature failure
+PASS T09b  server cert F1_classical_sig_corrupt -> hybrid client (bot exp=reject                 got=reject                 SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate
+PASS T09c  server cert F1_classical_sig_corrupt -> hybrid client (pq- exp=accept-hybrid          got=accept-hybrid          
+PASS T10a  server cert F2_pq_sig_corrupt_classical_forged -> UNMODIFI exp=accept-classical-only  got=accept-classical-only  
+PASS T10b  server cert F2_pq_sig_corrupt_classical_forged -> hybrid c exp=reject                 got=reject                 HybridError: PQ signature invalid
+PASS T10c  server cert F2_pq_sig_corrupt_classical_forged -> hybrid c exp=reject                 got=reject                 HybridError: PQ signature invalid
+PASS T11a  server cert F3_pq_key_substituted -> UNMODIFIED legacy cli exp=accept-classical-only  got=accept-classical-only  
+PASS T11b  server cert F3_pq_key_substituted -> hybrid client (both)  exp=reject                 got=reject                 HybridError: PQ signature invalid
+PASS T11c  server cert F3_pq_key_substituted -> hybrid client (pq-onl exp=reject                 got=reject                 HybridError: PQ signature invalid
+PASS T12a  server cert F4_alt_alg_mismatch -> UNMODIFIED legacy clien exp=accept-classical-only  got=accept-classical-only  
+PASS T12b  server cert F4_alt_alg_mismatch -> hybrid client (both)    exp=reject                 got=reject                 HybridError: altSignatureAlgorithm mldsa44 does not match issuer PQ ke
+PASS T12c  server cert F4_alt_alg_mismatch -> hybrid client (pq-only) exp=reject                 got=reject                 HybridError: altSignatureAlgorithm mldsa44 does not match issuer PQ ke
+PASS T13   client cert F2_pq_sig_corrupt_classical_forged -> strict h exp=reject                 got=reject                 ConnectionError: peer closed the connection
+PASS T14   client cert F3_pq_key_substituted -> strict hybrid server  exp=reject                 got=reject                 ConnectionError: peer closed the connection
+PASS T15   server from an unrelated hybrid CA -> hybrid client        exp=reject                 got=reject                 SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate
+PASS T16   server replays a PQ proof recorded in an earlier session   exp=reject                 got=reject                 HybridError: PQ proof of possession invalid (wrong key or other sessio
+PASS T17   server reflects the client's own PQ proof                  exp=reject                 got=reject                 HybridError: proof has role b'C', expected b'S' (reflection?)
+PASS T18   client replays a PQ proof recorded in an earlier session   exp=reject                 got=reject                 ConnectionError: peer closed the connection
+PASS T19   server proof stripped -> STRICT client                     exp=reject                 got=reject                 HybridError: server negotiated pqha/1 but sent no PQ proof
+PASS T20   server proof stripped after negotiating pqha/1 -> permissi exp=reject                 got=reject                 HybridError: server negotiated pqha/1 but sent no PQ proof
+PASS T21   client offers only classical X25519 -> hybrid-KEX-only ser exp=reject                 got=reject                 SSLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake
+
+30/30 tests passed; legacy peer = OpenSSL 1.1.1f  31 Mar 2020 (Library: OpenSSL 1.1.1u  30 May 2023, Open Quantum Safe 2023-07); results in hybrid_tests_rsa_falcon512.csv

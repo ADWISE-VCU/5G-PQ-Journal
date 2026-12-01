@@ -1,0 +1,12 @@
+TPM: {"tcti": "mssim:host=127.0.0.1,port=2321", "manufacturer": "IBM ", "vendor": "SW   TPM", "firmware": "20240125.00120000", "spec_level": 0, "spec_revision": 1.83}  ESAPI+TCTI init 2.98 ms
+mldsa44            tpm                total    3.05 ms (unseal 1.38, load 0.23, session 1.08, decrypt 0.043, sign 0.05) attest 1.07 ms | plain-file 0.12 ms
+mldsa44            tpm+pcr(sha256:7)  total    2.81 ms (unseal 1.31, load 0.21, session 1.07, decrypt 0.036, sign 0.06) attest 0.96 ms | plain-file 0.12 ms
+mldsa65            tpm                total    2.64 ms (unseal 1.28, load 0.20, session 0.96, decrypt 0.035, sign 0.08) attest 0.76 ms | plain-file 0.08 ms
+mldsa65            tpm+pcr(sha256:7)  total    2.69 ms (unseal 1.27, load 0.21, session 1.02, decrypt 0.035, sign 0.08) attest 0.71 ms | plain-file 0.08 ms
+falcon512          tpm                total    2.71 ms (unseal 1.28, load 0.24, session 0.95, decrypt 0.030, sign 0.14) attest 0.76 ms | plain-file 0.14 ms
+falcon512          tpm+pcr(sha256:7)  total    2.77 ms (unseal 1.30, load 0.21, session 1.01, decrypt 0.029, sign 0.14) attest 0.69 ms | plain-file 0.14 ms
+slh-dsa-sha2-128f  tpm                total   15.25 ms (unseal 1.37, load 0.29, session 1.08, decrypt 0.031, sign 12.29) attest 1.19 ms | plain-file 12.37 ms
+slh-dsa-sha2-128f  tpm+pcr(sha256:7)  total   15.43 ms (unseal 1.42, load 0.26, session 1.24, decrypt 0.030, sign 12.30) attest 1.26 ms | plain-file 12.37 ms
+slh-dsa-sha2-128s  tpm                total  259.30 ms (unseal 1.28, load 0.33, session 1.02, decrypt 0.042, sign 256.57) attest 0.91 ms | plain-file 256.49 ms
+slh-dsa-sha2-128s  tpm+pcr(sha256:7)  total  259.37 ms (unseal 1.44, load 0.25, session 1.24, decrypt 0.041, sign 256.21) attest 1.10 ms | plain-file 256.49 ms
+wrote tpm_bench_sim.csv, tpm_bench_sim_summary.csv and tpm_bench_sim_tpm_info.json

@@ -1,0 +1,4 @@
+Micro-Star International Co., Ltd.
+Vector 16 HX AI A2XWIG
+Model name:                           Intel(R) Core(TM) Ultra 9 275HX
+Description:	Ubuntu 22.04.5 LTS
